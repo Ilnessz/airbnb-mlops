@@ -1,12 +1,22 @@
+name: airbnb-mlops
 services:
   train:
     build:
       context: .
       dockerfile: Dockerfile.train
-    env_file:
-      - .env
+    env_file: .env
     volumes:
       - model_volume:/artifacts
-
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile.api
+    volumes:
+      - model_volume:/artifacts:ro
+    ports:
+      - "127.0.0.1:8000:8000"
+    depends_on:
+      train:
+        condition: service_completed_successfully
 volumes:
   model_volume:

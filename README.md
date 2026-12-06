@@ -7,8 +7,7 @@
 
 
 Данные: Inside Airbnb хранятся S3(BUCKET = mlops26-course-bucket,&#x20;
-
-
+Задача:прогноз стоимости аренды жилья на основе данных Inside Airbnb
 
 KEY = prepared/listings.csv)
 
@@ -26,11 +25,11 @@ pip install boto3
 `secretkeys.py` и локальные данные не включались в Git-репозиторий
 2. Обучение модели
 
-01_training.ipynb- ноутбук содержит все этапы от загрузки данных из S3,поиска и удаления  дубликатов,деления на тестовую,обучающаю и валидациоонные выборки, обработка пропусков,выбор лучшей моделей,оценка метрик качества MAE, RMSE и R².
+'01_training.ipynb'- ноутбук содержит все этапы от загрузки данных из S3,поиска и удаления  дубликатов,деления на тестовую,обучающаю и валидациоонные выборки, обработка пропусков,выбор лучшей моделей,оценка метрик качества MAE, RMSE и R².
 
 3. Воспроизводимость обучения
 
-02_pipeline.ipynb-ноубук содержит предобработку данных и обучение лучшей модели RandomforestRegressor объединнненных в единый Pipeline.
+'02_pipeline.ipynb'-ноубук содержит предобработку данных и обучение лучшей модели RandomforestRegressor объединнненных в единый Pipeline.
 
 Для числовых признаков используются:SimpleImputer и StandardScaler, для категориальных:SimpleImputer и OneHotEncoder
 
@@ -42,15 +41,15 @@ Docker Batch
 
 Структура файлов
 
-train.py-данный файл содержит в себе все этапы от загрузки данных s3,предообработки,деления на тестовую,обучающую и валидационную выборки,обучения на лучшей модели Randomforestregressor,расчета метрик и сокранения в Pipeline.
+'train.py'-данный файл содержит в себе все этапы от загрузки данных s3,предообработки,деления на тестовую,обучающую и валидационную выборки,обучения на лучшей модели Randomforestregressor,расчета метрик и сокранения в Pipeline.
 
-requirements.txt-содержит версии использованных библиотек.
+'requirements.txt'-содержит версии использованных библиотек.
 
-Dockerfile.train-сборка образа для обучния.
+'Dockerfile.train'-сборка образа для обучния.
 
-compose.yaml — конфигурация сервиса train и Docker volume.
+'compose.yaml'— конфигурация сервиса train и Docker volume.
 
-.dockerignore — исключение ненужных файлов из контекста сборки.
+'.dockerignore'— исключение ненужных файлов из контекста сборки.
 
 Для подключения к S3 необходимо создать файл .env:
 
@@ -80,3 +79,49 @@ docker volume ls
 docker compose run --rm --no-deps train ls -lh /artifacts
 
 
+5. Docker API и Docker Compose
+
+`app.py`-представляет fast api приложение,в котором при запуске api мы загружаем полученный pipeline,проверяем входные данные и получаем предскания через POST /predict.
+
+`Dockerfile.api`-представляет собой сборку образа для API.
+
+`compose.yaml`-добавила сервис api.
+
+api загружает готовую модель из /artifacts/model.pkl без повторного обучения
+
+Для запуска необходимо выполнить:
+
+```bash
+docker compose up --build
+```
+
+Проверка состояния контейнеров:
+
+```bash
+docker compose ps -a
+```
+
+Пример HTTP-запроса:
+
+```bash
+curl -i -X POST http://127.0.0.1:8000/predict \
+  -H "Content-Type: application/json" \
+  -d '{
+    "latitude": 51.5074,
+    "longitude": -0.1278,
+    "accommodates": 2,
+    "bathrooms": 1,
+    "bedrooms": 1,
+    "beds": 1,
+    "minimum_nights": 2,
+    "neighbourhood_cleansed": "Westminster",
+    "property_type": "Entire rental unit",
+    "room_type": "Entire home/apt"
+  }'
+```
+
+Результат запроса — HTTP 200 OK:
+
+```json
+{"price":272.90163054528654}
+```
