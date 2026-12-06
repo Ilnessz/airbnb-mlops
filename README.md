@@ -5,9 +5,8 @@
 Курсовой проект ML/DLOps.
 
 
-
-Данные: Inside Airbnb хранятся S3(BUCKET = mlops26-course-bucket,&#x20;
 Задача:прогноз стоимости аренды жилья на основе данных Inside Airbnb
+Данные: Inside Airbnb хранятся S3(BUCKET = mlops26-course-bucket,&#x20;
 
 KEY = prepared/listings.csv)
 
