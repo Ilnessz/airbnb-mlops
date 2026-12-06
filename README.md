@@ -1,4 +1,4 @@
-\# Airbnb MLOps
+Airbnb MLOps
 
 
 
@@ -6,6 +6,7 @@
 
 
 Задача:прогноз стоимости аренды жилья на основе данных Inside Airbnb
+
 Данные: Inside Airbnb хранятся S3(BUCKET = mlops26-course-bucket,&#x20;
 
 KEY = prepared/listings.csv)
@@ -30,7 +31,7 @@ pip install boto3
 
 '02_pipeline.ipynb'-ноубук содержит предобработку данных и обучение лучшей модели RandomforestRegressor объединнненных в единый Pipeline.
 
-Для числовых признаков используются:SimpleImputer и StandardScaler, для категориальных:SimpleImputer и OneHotEncoder
+Для числовых признаков используются:SimpleImputer и StandardScaler,а для категориальных:SimpleImputer и OneHotEncoder
 
 Обученный Pipeline сохраняем в model.pkl,в дальнейшем мы его будем использовать для получения предсказания без повторного обучения.
 
