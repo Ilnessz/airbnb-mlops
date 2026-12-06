@@ -2,3 +2,6 @@ boto3==1.44.19
 numpy==2.4.6
 pandas==2.2.3
 scikit-learn==1.6.1
+fastapi==0.115.12
+pydantic==2.11.4
+uvicorn==0.34.2
