@@ -9,3 +9,4 @@ mlflow.db
 mlflow.db-*
 mlruns/
 mlartifacts/
+.pytest_cache/
