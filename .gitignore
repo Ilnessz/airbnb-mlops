@@ -5,3 +5,7 @@ __pycache__/
 data/
 .DS_Store
 secretkeys.py
+mlflow.db
+mlflow.db-*
+mlruns/
+mlartifacts/
