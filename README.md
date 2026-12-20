@@ -152,3 +152,14 @@ pip install mlflow==3.5.1 sqlalchemy==2.0.44
 
 Результат локального тестировани-я6 passed.
 
+CI
+Workflow находится в `tests.yml`.
+
+При каждом push и pull request будут выполняться:
+
+1.получение кода репозитория;
+2.установка вермий Python 3.13;
+3.установка зависимостей из requirements.txt;
+4.запуск тестов командой `python -m pytest -q`.
+
+
